@@ -5,7 +5,7 @@ WebUnlocker is an API that bypasses advanced anti-bot protections on approved do
 - **Cost**: 2 credits per request.
 - **Allowlist**: the target domain must be allowlisted. Contact us to add a domain.
 
-Useful links: [Website WebUnlocker docs](https://piloterr.com/api/v2/website/webunlocker) • [Status](https://status.piloterr.com) • [Create an account (50 free requests)](https://piloterr.com)
+Useful links: [Website WebUnlocker docs](https://piloterr.com/api/v2/website/webunlocker) • [Status page](https://status.piloterr.com) • [Create an account (50 free credits)](https://piloterr.com)
 
 ### Pricing
 
