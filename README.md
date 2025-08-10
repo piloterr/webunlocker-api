@@ -7,6 +7,19 @@ WebUnlocker is an API that bypasses advanced anti-bot protections on approved do
 
 Useful links: [Website WebUnlocker docs](https://piloterr.com/api/v2/website/webunlocker) • [Status](https://status.piloterr.com) • [Create an account (50 free requests)](https://piloterr.com)
 
+### Pricing
+
+- **Startup — $249/mo**
+  - 110,000 credits → 55,000 requests/mo
+  - Effective price: ~$4.53 per 1,000 requests
+- **Premium+ — $99/mo**
+  - 40,000 credits → 20,000 requests/mo
+  - Effective price: $4.95 per 1,000 requests
+
+---
+
+### Example request & response
+
 Real‑world example: the `norauto.es` website is protected by DataDome. WebUnlocker returned the final content in 4.38 seconds.
 
 ![Norauto.es example](./norauto-example.png)
@@ -27,35 +40,10 @@ Real‑world example: the `norauto.es` website is protected by DataDome. WebUnlo
 |---|---|---|---|---|
 | `query` | string (URL) | Not required, but recommended | — | Full page URL to fetch (must include `http` or `https`). |
 | `allow_redirects` | boolean | No | `true` | Follow HTTP redirects. |
-| `return_page_source` | boolean | No | `false` | Response mode. See “Responses” below. |
+| `return_page_source` | boolean | No | `false` | Response mode. |
 
 Notes:
 - If `query` is missing, the endpoint may return a default example for testing. For production, always provide a URL.
-
----
-
-### Responses
-
-Two modes based on `return_page_source`:
-
-1) `return_page_source=true` → **Raw HTML** (page body)
-- `Content-Type: text/html; charset=utf-8`
-- The response body is the rendered HTML.
-
-2) `return_page_source=false` (default) → **Structured JSON**
-```json
-{
-  "status": 200,
-  "url": "https://example.com/",
-  "headers": { "content-type": "text/html; charset=UTF-8" },
-  "body": "<!doctype html><html>...",
-  "timings_ms": { "total": 1234 }
-}
-```
-
-Remarks:
-- On approved domains, the API handles anti‑bot challenges automatically.
-- Depending on the site, content may be client‑side rendered (JavaScript) before returning.
 
 ---
 
@@ -76,18 +64,7 @@ Always replace `YOUR_API_KEY` with your key. You can test with `https://example.
 ```bash
 curl -G "https://piloterr.com/api/v2/website/webunlocker" \
   -H "x-api-key: YOUR_API_KEY" \
-  --data-urlencode "query=https://example.com" \
-  --data-urlencode "allow_redirects=true" \
-  --data-urlencode "return_page_source=true"
-```
-
-To get **JSON** instead of raw HTML:
-
-```bash
-curl -G "https://piloterr.com/api/v2/website/webunlocker" \
-  -H "x-api-key: YOUR_API_KEY" \
-  --data-urlencode "query=https://example.com" \
-  --data-urlencode "return_page_source=false"
+  --data-urlencode "query=https://example.com"
 ```
 
 #### Python (requests)
@@ -100,22 +77,14 @@ API_URL = "https://piloterr.com/api/v2/website/webunlocker"
 API_KEY = os.getenv("PILOTERR_API_KEY", "YOUR_API_KEY")
 
 params = {
-    "query": "https://example.com",
-    "allow_redirects": "true",
-    "return_page_source": "true"  # Raw HTML
+    "query": "https://example.com"
 }
 
 headers = {"x-api-key": API_KEY}
 
 resp = requests.get(API_URL, headers=headers, params=params, timeout=60)
 resp.raise_for_status()
-print(resp.text)  # HTML
-
-# For structured JSON
-params["return_page_source"] = "false"
-resp = requests.get(API_URL, headers=headers, params=params, timeout=60)
-resp.raise_for_status()
-print(resp.json())
+print(resp.text)
 ```
 
 #### Node.js (native fetch ≥ 18)
@@ -125,9 +94,7 @@ const API_URL = "https://piloterr.com/api/v2/website/webunlocker";
 const API_KEY = process.env.PILOTERR_API_KEY || "YOUR_API_KEY";
 
 const params = new URLSearchParams({
-  query: "https://example.com",
-  allow_redirects: "true",
-  return_page_source: "true" // Raw HTML
+  query: "https://example.com"
 });
 
 const res = await fetch(`${API_URL}?${params.toString()}`, {
@@ -142,13 +109,6 @@ if (!res.ok) {
 
 const html = await res.text();
 console.log(html);
-
-// For structured JSON
-params.set("return_page_source", "false");
-const resJson = await fetch(`${API_URL}?${params.toString()}`, {
-  headers: { "x-api-key": API_KEY }
-});
-console.log(await resJson.json());
 ```
 
 #### Node.js (axios)
@@ -162,8 +122,7 @@ const API_KEY = process.env.PILOTERR_API_KEY || "YOUR_API_KEY";
 const { data: html } = await axios.get(API_URL, {
   headers: { "x-api-key": API_KEY },
   params: {
-    query: "https://example.com",
-    return_page_source: true
+    query: "https://example.com"
   },
   responseType: "text"
 });
@@ -179,8 +138,7 @@ $apiUrl = 'https://piloterr.com/api/v2/website/webunlocker';
 $apiKey = getenv('PILOTERR_API_KEY') ?: 'YOUR_API_KEY';
 
 $query = http_build_query([
-  'query' => 'https://example.com',
-  'return_page_source' => 'true' // Raw HTML
+  'query' => 'https://example.com'
 ]);
 
 $ch = curl_init($apiUrl . '?' . $query);
@@ -207,8 +165,7 @@ require 'net/http'
 
 api_url = URI('https://piloterr.com/api/v2/website/webunlocker')
 params = {
-  query: 'https://example.com',
-  return_page_source: 'true' # Raw HTML
+  query: 'https://example.com'
 }
 api_url.query = URI.encode_www_form(params)
 
