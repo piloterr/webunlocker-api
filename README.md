@@ -1,6 +1,6 @@
 # WebUnlocker API
 
-WebUnlocker is an API that bypasses advanced anti-bot protections on approved domains. It blends our Website Rendering and Website Crawler technologies to reliably return the final content of protected pages (Cloudflare, DataDome, PerimeterX, Akamai, etc.).
+WebUnlocker is an API that bypasses advanced anti-bot protections on approved domains. It blends our Website Rendering and Website Crawler technologies to reliably return the final content of protected pages (Cloudflare, DataDome, PerimeterX, Akamai).
 
 - **Cost**: 2 credits per request.
 - **Allowlist**: the target domain must be allowlisted. Contact us to add a domain.
