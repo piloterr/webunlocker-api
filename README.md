@@ -9,12 +9,8 @@ Useful links: [Website WebUnlocker docs](https://piloterr.com/api/v2/website/web
 
 ### Pricing
 
-**Startup — $249/mo**
-- 110,000 credits → 55,000 requests/mo
-- CPM ~$4.53
-**Premium+ — $99/mo**
-- 40,000 credits → 20,000 requests/mo
-- CPM $4.95
+**Startup — $249/mo** : 110,000 credits → 55,000 requests/mo (CPM ~$4.53)
+**Premium+ — $99/mo** : 40,000 credits → 20,000 requests/mo (CPM $4.95)
 
 ---
 
