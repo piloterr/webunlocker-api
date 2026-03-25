@@ -5,7 +5,7 @@ WebUnlocker is an API that bypasses advanced anti-bot protections on approved do
 - **Cost**: 2 credits per request.
 - **Allowlist**: the target domain must be allowlisted. Contact us to add a domain.
 
-Useful links: [Website WebUnlocker docs](https://piloterr.com/api/v2/website/webunlocker) • [Status page](https://status.piloterr.com) • [Create an account (50 free credits)](https://piloterr.com)
+Useful links: [Website WebUnlocker docs](https://api.piloterr.com/v2/website/webunlocker) • [Status page](https://status.piloterr.com) • [Create an account (50 free credits)](https://piloterr.com)
 
 ### Pricing
 
@@ -25,7 +25,7 @@ Real‑world example: the `norauto.es` website is protected by DataDome. WebUnlo
 ### Endpoint and authentication
 
 - **Method**: `GET`
-- **URL**: `https://piloterr.com/api/v2/website/webunlocker`
+- **URL**: `https://api.piloterr.com/v2/website/webunlocker`
 - **Required header**: `x-api-key: <YOUR_API_KEY>`
 
 ---
@@ -58,7 +58,7 @@ Always replace `YOUR_API_KEY` with your key. You can test with `https://example.
 #### cURL
 
 ```bash
-curl -G "https://piloterr.com/api/v2/website/webunlocker" \
+curl -G "https://api.piloterr.com/v2/website/webunlocker" \
   -H "x-api-key: YOUR_API_KEY" \
   --data-urlencode "query=https://example.com"
 ```
@@ -69,7 +69,7 @@ curl -G "https://piloterr.com/api/v2/website/webunlocker" \
 import os
 import requests
 
-API_URL = "https://piloterr.com/api/v2/website/webunlocker"
+API_URL = "https://api.piloterr.com/v2/website/webunlocker"
 API_KEY = os.getenv("PILOTERR_API_KEY", "YOUR_API_KEY")
 
 params = {
@@ -86,7 +86,7 @@ print(resp.text)
 #### Node.js (native fetch ≥ 18)
 
 ```js
-const API_URL = "https://piloterr.com/api/v2/website/webunlocker";
+const API_URL = "https://api.piloterr.com/v2/website/webunlocker";
 const API_KEY = process.env.PILOTERR_API_KEY || "YOUR_API_KEY";
 
 const params = new URLSearchParams({
@@ -112,7 +112,7 @@ console.log(html);
 ```js
 import axios from "axios";
 
-const API_URL = "https://piloterr.com/api/v2/website/webunlocker";
+const API_URL = "https://api.piloterr.com/v2/website/webunlocker";
 const API_KEY = process.env.PILOTERR_API_KEY || "YOUR_API_KEY";
 
 const { data: html } = await axios.get(API_URL, {
@@ -130,7 +130,7 @@ console.log(html);
 
 ```php
 <?php
-$apiUrl = 'https://piloterr.com/api/v2/website/webunlocker';
+$apiUrl = 'https://api.piloterr.com/v2/website/webunlocker';
 $apiKey = getenv('PILOTERR_API_KEY') ?: 'YOUR_API_KEY';
 
 $query = http_build_query([
@@ -159,7 +159,7 @@ echo $body; // HTML
 require 'uri'
 require 'net/http'
 
-api_url = URI('https://piloterr.com/api/v2/website/webunlocker')
+api_url = URI('https://api.piloterr.com/v2/website/webunlocker')
 params = {
   query: 'https://example.com'
 }
