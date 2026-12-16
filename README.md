@@ -2,15 +2,14 @@
 
 WebUnlocker is an API that bypasses advanced anti-bot protections on approved domains. It blends our Website Rendering and Website Crawler technologies to reliably return the final content of protected pages (Cloudflare, DataDome, PerimeterX, Akamai).
 
-- **Cost**: 2 credits per request.
+- **Cost**: 300 credits per request.
 - **Allowlist**: the target domain must be allowlisted. Contact us to add a domain.
 
-Useful links: [Website WebUnlocker docs](https://api.piloterr.com/v2/website/webunlocker) • [Status page](https://status.piloterr.com) • [Create an account (50 free credits)](https://piloterr.com)
+Useful links: [API reference](https://app.piloterr.com/openapi) • [Status page](https://status.piloterr.com) • [Create an account (+50K free credits)](https://app.piloterr.com/register)
 
 ### Pricing
 
-- **Startup — $249/mo** : 110,000 credits → 55,000 requests/mo (CPM ~$4.53)
-- **Premium+ — $99/mo** : 40,000 credits → 20,000 requests/mo (CPM $4.95)
+Each request costs 300 credits. See [Piloterr pricing](https://www.piloterr.com/pricing) for current plans.
 
 ---
 
@@ -34,18 +33,15 @@ Real‑world example: the `norauto.es` website is protected by DataDome. WebUnlo
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `query` | string (URL) | Not required, but recommended | — | Full page URL to fetch (must include `http` or `https`). |
+| `query` | string (URL) | Yes | — | Full page URL to fetch (must include `http` or `https`). |
 | `allow_redirects` | boolean | No | `true` | Follow HTTP redirects. |
 | `return_page_source` | boolean | No | `false` | Response mode. |
-
-Notes:
-- If `query` is missing, the endpoint may return a default example for testing. For production, always provide a URL.
 
 ---
 
 ### Prerequisites
 
-1) Create a [Piloterr account](https://piloterr.com/register) and obtain your `x-api-key`.
+1) Create a [Piloterr account](https://app.piloterr.com/register) and obtain your `x-api-key`.
 2) Request allowlisting for target domains if needed.
 3) Optional: store the key in an environment variable `PILOTERR_API_KEY`.
 
@@ -195,7 +191,7 @@ or
 
 ```json
 {
-    "error": "Internal Error",
+    "error": "Internal Error"
 }
 ```
 
@@ -209,9 +205,9 @@ Tips:
 ### Best practices
 
 - **Pick the right product**:
-  - Website Crawler: fastest/lowest cost (1 credit), no JS execution; ideal for APIs/static HTML.
-  - Website Rendering: executes JS and waits for DOM; higher cost (2 credits).
-  - Website WebUnlocker: advanced anti‑bot, approved domains, 2 credits.
+  - Website Crawler: fastest/lowest cost (100 credits), no JS execution; ideal for APIs/static HTML.
+  - Website Rendering: executes JS and waits for DOM; higher cost (200 credits).
+  - Website WebUnlocker: advanced anti‑bot, approved domains, 300 credits.
 - **Compliance**: follow site terms and applicable laws.
 - **Security**: keep `x-api-key` in environment variables, never hardcode.
 - **Observability**: log URL, status, latency, and return mode (HTML/JSON).
@@ -220,4 +216,4 @@ Tips:
 
 ### Support
 
-Need help enabling a domain, troubleshooting an error, or optimizing calls? Reach out via the [Piloterr website](https://piloterr.com) or our [Discord community](https://discord.gg/piloterr). We respond quickly to keep your production workflows healthy.
+Need help enabling a domain, troubleshooting an error, or optimizing calls? Reach out via the [Piloterr website](https://www.piloterr.com) or our [Discord community](https://discord.gg/CFj3ph8aHU). We respond quickly to keep your production workflows healthy.
